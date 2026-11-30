@@ -1,4 +1,5 @@
 import java.util.Scanner;
+<<<<<<< HEAD
 public class Smallest {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
@@ -12,5 +13,25 @@ public class Smallest {
                 min = a[i];
         }
         System.out.println("Smallest = " + min);
+=======
+
+class Smallest {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter three numbers: ");
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        int c = sc.nextInt();
+
+        if (a <= b && a <= c)
+            System.out.println(a + " is smallest");
+        else if (b <= a && b <= c)
+            System.out.println(b + " is smallest");
+        else
+            System.out.println(c + " is smallest");
+
+        sc.close();
+>>>>>>> 971305b3dfb46ccb10f793ee9a566f35734610e5
     }
 }
