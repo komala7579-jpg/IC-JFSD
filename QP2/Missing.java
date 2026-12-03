@@ -1,0 +1,26 @@
+import java.util.Scanner;
+
+public class Missing {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter array size: ");
+        int n = sc.nextInt();
+
+        int a[] = new int[n];
+
+        System.out.println("Enter array elements:");
+        int sum = 0;
+
+        for (int i = 0; i < n; i++) {
+            a[i] = sc.nextInt();
+            sum = sum + a[i];
+        }
+
+        int total = (n + 1) * (n + 2) / 2;
+
+        int missing = total - sum;
+
+        System.out.println("Missing number: " + missing);
+    }
+}
