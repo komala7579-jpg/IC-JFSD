@@ -1,0 +1,68 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Customer Management System</h1>
+
+        <h2>Add / Update Customer</h2>
+
+        <form id="customerForm">
+
+            <input type="hidden" id="customerId">
+
+            <input type="text" id="customerName" placeholder="Customer Name" required>
+
+            <input type="email" id="email" placeholder="Email" required>
+
+            <input type="text" id="phone" placeholder="Phone Number" required>
+
+            <input type="text" id="city" placeholder="City" required>
+
+            <input type="text" id="address" placeholder="Address" required>
+
+            <select id="customerType" required>
+                <option value="">Select Customer Type</option>
+                <option value="Regular">Regular</option>
+                <option value="Premium">Premium</option>
+                <option value="VIP">VIP</option>
+            </select>
+
+            <button type="submit" id="submitBtn">Add Customer</button>
+
+        </form>
+
+        <h2>Customer Details</h2>
+
+        <button onclick="getCustomers()">View Customers</button>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>City</th>
+                    <th>Address</th>
+                    <th>Type</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="customerTable"></tbody>
+        </table>
+
+        <p id="message"></p>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
