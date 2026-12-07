@@ -1,0 +1,105 @@
+CREATE DATABASE student_db;
+USE student_db;
+
+CREATE TABLE students(
+    student_id INT PRIMARY KEY AUTO_INCREMENT,
+    student_name VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    department VARCHAR(50),
+    age INT,
+    marks DECIMAL(5,2)
+);
+
+INSERT INTO students(student_name,email,department,age,marks) VALUES
+('Ravi','ravi@gmail.com','CSE',20,85.50),
+('Suresh','suresh@gmail.com','ECE',21,78.50),
+('Priya','priya@gmail.com','IT',20,92.00),
+('Kumar','kumar@gmail.com','CSE',22,67.50),
+('Anitha','anitha@gmail.com','EEE',21,88.00),
+('Rahul','rahul@gmail.com','IT',20,75.50),
+('Divya','divya@gmail.com','CSE',22,95.00),
+('Arun','arun@gmail.com','ECE',21,81.50),
+('Sneha','sneha@gmail.com','IT',20,89.00),
+('Manoj','manoj@gmail.com','EEE',22,72.00);
+
+SELECT * FROM students;
+CREATE DATABASE company_db;
+USE company_db;
+
+CREATE TABLE employees(
+    employee_id INT PRIMARY KEY AUTO_INCREMENT,
+    employee_name VARCHAR(100),
+    designation VARCHAR(50),
+    department VARCHAR(50),
+    salary DECIMAL(10,2),
+    joining_date DATE
+);
+
+INSERT INTO employees(employee_name,designation,department,salary,joining_date) VALUES
+('Ravi','Manager','HR',50000,'2022-01-10'),
+('Suresh','Developer','IT',40000,'2023-02-15'),
+('Priya','Tester','IT',35000,'2023-03-20'),
+('Kumar','Accountant','Finance',30000,'2021-05-12'),
+('Anitha','Developer','IT',45000,'2022-06-18'),
+('Rahul','Designer','Design',32000,'2023-07-10'),
+('Divya','Manager','Sales',55000,'2020-08-25'),
+('Arun','Analyst','Finance',38000,'2022-09-15'),
+('Sneha','HR Executive','HR',28000,'2024-01-05'),
+('Manoj','Support Engineer','IT',30000,'2024-02-10');
+
+SELECT * FROM employees;
+CREATE DATABASE inventory_db;
+USE inventory_db;
+
+CREATE TABLE products(
+    product_id INT PRIMARY KEY AUTO_INCREMENT,
+    product_name VARCHAR(100),
+    category VARCHAR(50),
+    price DECIMAL(10,2),
+    quantity INT,
+    supplier VARCHAR(100)
+);
+
+INSERT INTO products(product_name,category,price,quantity,supplier) VALUES
+('Laptop','Electronics',55000,10,'HP Suppliers'),
+('Mobile','Electronics',20000,15,'Samsung Traders'),
+('Keyboard','Accessories',800,25,'Tech Store'),
+('Mouse','Accessories',500,30,'Tech Store'),
+('Monitor','Electronics',12000,12,'Dell Suppliers'),
+('Printer','Electronics',15000,8,'HP Suppliers'),
+('Table','Furniture',5000,10,'Wood House'),
+('Chair','Furniture',2500,20,'Wood House'),
+('Headphones','Accessories',1500,18,'Sound Store'),
+('Pen Drive','Accessories',700,40,'Digital Store');
+
+SELECT * FROM products;
+
+SELECT product_name,price FROM products;
+CREATE DATABASE hospital_db;
+USE hospital_db;
+
+CREATE TABLE patients(
+    patient_id INT PRIMARY KEY AUTO_INCREMENT,
+    patient_name VARCHAR(100),
+    age INT,
+    gender VARCHAR(20),
+    disease VARCHAR(100),
+    doctor_name VARCHAR(100),
+    admission_date DATE
+);
+
+INSERT INTO patients(patient_name,age,gender,disease,doctor_name,admission_date) VALUES
+('Ramesh',45,'Male','Diabetes','Dr. Sharma','2026-01-10'),
+('Suresh',35,'Male','Fever','Dr. Kumar','2026-01-12'),
+('Priya',28,'Female','Cold','Dr. Anitha','2026-01-15'),
+('Anitha',50,'Female','Blood Pressure','Dr. Ravi','2026-01-18'),
+('Rahul',40,'Male','Asthma','Dr. Kumar','2026-01-20'),
+('Divya',30,'Female','Migraine','Dr. Sharma','2026-01-22'),
+('Arun',55,'Male','Heart Problem','Dr. Ravi','2026-01-25'),
+('Sneha',25,'Female','Typhoid','Dr. Anitha','2026-01-27'),
+('Manoj',60,'Male','Arthritis','Dr. Kumar','2026-01-29'),
+('Kavya',32,'Female','Anemia','Dr. Sharma','2026-02-01');
+
+SELECT * FROM patients;
+
+SELECT patient_name,disease FROM patients;
