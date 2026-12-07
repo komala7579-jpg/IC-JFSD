@@ -1,0 +1,50 @@
+CREATE DATABASE employee_constraint_db;
+USE employee_constraint_db;
+
+CREATE TABLE departments(
+department_id INT PRIMARY KEY,
+department_name VARCHAR(100)
+);
+
+CREATE TABLE employee_details(
+employee_id INT PRIMARY KEY,
+email VARCHAR(100) UNIQUE,
+employee_name VARCHAR(100) NOT NULL,
+age INT CHECK(age>=18),
+salary DECIMAL(10,2) DEFAULT 15000,
+department_id INT,
+FOREIGN KEY(department_id) REFERENCES departments(department_id)
+);
+
+INSERT INTO departments VALUES
+(1,'IT'),(2,'HR'),(3,'Finance');
+
+INSERT INTO employee_details VALUES
+(101,'arun@gmail.com','Arun',25,30000,1),
+(102,'ravi@gmail.com','Ravi',28,40000,2),
+(103,'priya@gmail.com','Priya',24,35000,3);
+
+INSERT INTO employee_details
+(employee_id,email,employee_name,age,department_id)
+VALUES(104,'kiran@gmail.com','Kiran',22,1);
+
+SELECT * FROM employee_details;
+
+INSERT INTO employee_details VALUES
+(105,'arun@gmail.com','Kumar',25,30000,1);
+
+INSERT INTO employee_details VALUES
+(106,'suresh@gmail.com',NULL,25,30000,1);
+
+INSERT INTO employee_details VALUES
+(107,'manoj@gmail.com','Manoj',16,25000,2);
+
+INSERT INTO employee_details
+(employee_id,email,employee_name,age,department_id)
+VALUES(108,'deepa@gmail.com','Deepa',23,2);
+
+SELECT * FROM employee_details
+WHERE employee_id=108;
+
+DELETE FROM departments
+WHERE department_id=1;
